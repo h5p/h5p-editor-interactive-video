@@ -172,10 +172,10 @@ H5PEditor.widgets.interactiveVideo = H5PEditor.InteractiveVideo = (function ($) 
 
     var self = this;
 
-    var $item = $('<div/>', {
+    var $item = $('<button/>', {
       'class': selector,
       html: itemText,
-      role: 'button',
+      type: 'button',
       tabindex: 0,
       on: {
         click: function () {
