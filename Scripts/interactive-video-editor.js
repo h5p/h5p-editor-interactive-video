@@ -157,36 +157,30 @@ H5PEditor.widgets.interactiveVideo = H5PEditor.InteractiveVideo = (function ($) 
   /**
    * Add "add item" items to chooser menu.
    *
-   * @param {jQuery} $chooser - Chooser menu to attach the item to.
+   * @param {HTMLElement} chooser - Chooser menu to attach the item to.
    * @param {string} textIndex - Index of text to be translated or text if not found.
    * @param {string} selector - Class name.
    * @param {function} action - Action for click.
-   * @return {jQuery} Item for adding items.
+   * @return {HTMLButtonElement} Item for adding items.
    */
-  InteractiveVideoEditor.prototype.setChooserItem = function ($chooser, textIndex, selector, action) {
+  InteractiveVideoEditor.prototype.setChooserItem = function (chooser, textIndex, selector, action) {
     // Best effort for the item text
     var itemText = t(textIndex);
     if (itemText === '[Missing translation ' + textIndex + ']') {
       itemText = textIndex;
     }
 
-    var self = this;
-
-    var $item = $('<div/>', {
-      'class': selector,
-      html: itemText,
-      role: 'button',
-      tabindex: 0,
-      on: {
-        click: function () {
-          action.call(self);
-        }
-      }
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = selector;
+    item.innerHTML = itemText;
+    item.dataset.default = itemText; // Template used by IV to update the timecode
+    item.addEventListener('click', () => {
+      action.call(this);
     });
-    $item.data('default', itemText);
-    $chooser.append($item);
+    chooser.append(item);
 
-    return $item;
+    return item;
   };
 
   /**
@@ -334,8 +328,8 @@ H5PEditor.widgets.interactiveVideo = H5PEditor.InteractiveVideo = (function ($) 
       );
 
       // Add "add item" items
-      that.setChooserItem(that.IV.controls.$bookmarksChooser, 'addBookmark', 'h5p-add-bookmark', that.addBookmark);
-      that.setChooserItem(that.IV.controls.$endscreensChooser, 'addEndscreen', 'h5p-add-endscreen', that.addEndscreen);
+      that.setChooserItem(that.IV.controls.$bookmarksChooser.get(0), 'addBookmark', 'h5p-add-bookmark', that.addBookmark);
+      that.setChooserItem(that.IV.controls.$endscreensChooser.get(0), 'addEndscreen', 'h5p-add-endscreen', that.addEndscreen);
 
       // Add tooltips
       that.$bookmarksTooltip = that.setTooltip(that.IV.controls.$bookmarksButton, 'tooltipBookmarks');

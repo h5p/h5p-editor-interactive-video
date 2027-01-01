@@ -471,7 +471,14 @@
 }
 .h5p-interactivevideo-editor .h5p-add-bookmark,
 .h5p-interactivevideo-editor .h5p-add-endscreen {
+  display: block;
+  width: 100%;
+  margin: 0;
   padding: 12px 8px;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: inherit;
   color: #fefefe;
   font-style: italic;
   cursor: pointer;
